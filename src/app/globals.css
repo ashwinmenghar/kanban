@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 47% 11%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 222 47% 11%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 41%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 213 27% 84%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar while keeping scroll for the board canvas */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+/* Minimal prose styling for rendered card-description Markdown */
+.prose-kanban {
+  line-height: 1.6;
+}
+.prose-kanban h1 {
+  @apply mb-2 mt-1 text-base font-semibold;
+}
+.prose-kanban h2 {
+  @apply mb-1.5 mt-1 text-sm font-semibold;
+}
+.prose-kanban h3 {
+  @apply mb-1 mt-1 text-sm font-medium;
+}
+.prose-kanban p {
+  @apply mb-2;
+}
+.prose-kanban ul {
+  @apply mb-2 list-disc pl-5;
+}
+.prose-kanban ol {
+  @apply mb-2 list-decimal pl-5;
+}
+.prose-kanban a {
+  @apply font-medium text-sky-600 underline dark:text-sky-400;
+}
+.prose-kanban code {
+  @apply rounded bg-muted px-1 py-0.5 font-mono text-xs;
+}
+.prose-kanban pre {
+  @apply mb-2 overflow-x-auto rounded-lg bg-muted p-3;
+}
+.prose-kanban pre code {
+  @apply bg-transparent p-0;
+}
+
+/* Prevent text selection flicker while dragging */
+.dnd-dragging,
+.dnd-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
